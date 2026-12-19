@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "change_id": "cs-fretcoach-playsong-delivery-001",
+  "features": [
+    {
+      "feature_id": "F-play-song",
+      "spec_revision": 1,
+      "implemented_revision": 1
+    }
+  ],
+  "verified_commit": "6ef920b4884ec75a322ca17ada64907d3152af82",
+  "criteria": [
+    {
+      "criterion_id": "AC-1",
+      "outcome": "pass",
+      "evidence": "Note highway and beat timeline implemented in GameView.drawHighway: six string lanes with low E at the bottom, white strike line at 18% of the width, the 30 song notes positioned by beat time at the current tempo with the fret number in each circle (blue pending, green hit, red missed); advance() runs the clock in real time; header 'Play <where>' and end state 'Done: <hits>/30. Tap Restart to retry.'. Proven by PlayTest driving the whole song through the real listener and scorer, and Render's PLAY path, at 6ef920b."
+    },
+    {
+      "criterion_id": "AC-2",
+      "outcome": "pass",
+      "evidence": "Tempo control implemented in GameView: SPEEDS {20,30,40,50,60,80,100} stepped by tempo() clamped at both ends, restarting and announcing 'Tempo: N bpm'; the tempo persists to the 'bpm' pref and reloads on launch (default 60, accepted only on the ladder); restart() clears state, hits, streak and note states. Proven by GameViewTest at 6ef920b (slowest 20, faster 30, remembered across launches, default 60)."
+    },
+    {
+      "criterion_id": "AC-3",
+      "outcome": "pass",
+      "evidence": "Strike scoring implemented in GameView.note (PLAY branch): offset = songTime - (now() - when + latency) - noteTime(next); hit window max(180, min(350, 21000/bpm)) ms; a hit needs pitch within 0.45 semitones and timing within the window, turning the note green, counting hit and streak and reporting 'Hit early/late N ms'; a wrong pitch inside the window keeps the note pending with 'Heard X, but you need Y' (or wrong-octave) feedback. Proven by PlayTest at 6ef920b: 36 scenarios (bpm 60/20/100 x mic delay 40/80/150/250 x strike offset 0/-100/+100 ms) each scoring >= n-1 hits, and wrong-octave play scoring 0/30."
+    },
+    {
+      "criterion_id": "AC-4",
+      "outcome": "pass",
+      "evidence": "Miss detection implemented in GameView.advance: a note is declared missed once the clock passes its beat plus the hit window plus the latency correction plus 450 ms (covering the detector's ~150 ms reporting delay and the microphone's own delay); the note turns red, the streak resets, and the message is 'Missed. <what was heard>' or 'Missed: no note heard in time.'. Proven by PlayTest at 6ef920b across the delay/offset grid."
+    },
+    {
+      "criterion_id": "AC-5",
+      "outcome": "pass",
+      "evidence": "Microphone-latency calibration implemented in GameView: latency loads from the 'latency' pref (default 80 ms); Timing - / Timing + adjust it by -20/+20 ms, persist it and announce 'Mic delay correction: N ms'; strike timing uses the listener's onset timestamp corrected by this latency. Proven by PrefsTest 6/6 at 6ef920b (minus from the 80 ms default, plus twice, persisted across relaunches, fresh default on another device) and PlayTest (latency pref models a calibrated player)."
+    }
+  ],
+  "evidence": [
+    "Commands: cd android && ./build.sh at clean commit 6ef920b (exit 0), full desktop suite plus debug APK build.",
+    "Suite at 6ef920b: PlayTest 36/36 scenarios plus wrong-octave check 0/30, PrefsTest 6/6, GameViewTest 37/37, DspTest 394/394, ContentTest 374/374, FingeringTest 479/479, HostControlsTest 13/13, ManifestTest 8/8, ProgressionTest 73/73, Render 54 PNGs; zero failures.",
+    "No code changes were required: Play song mode is fully implemented on the canonical branch (baseline codified by F-build-hardening); this run published the fully-specified F-play-song spec and verified delivery against the existing implementation.",
+    "Verification log: factory run d1f51045-7111-4899-9b12-80a1a503fe27, checkpoint evidence file verify-build.log."
+  ]
+}
