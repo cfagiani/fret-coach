@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "change_id": "cs-fretcoach-chords-delivery-001",
+  "features": [
+    {
+      "feature_id": "F-chords",
+      "spec_revision": 1,
+      "implemented_revision": 1
+    }
+  ],
+  "verified_commit": "ee9324ca22d1f5b4d02308b7de4fdc8716ee49e9",
+  "criteria": [
+    {
+      "criterion_id": "AC-1",
+      "outcome": "pass",
+      "evidence": "Chord library implemented in Chords.java: NAMES holds 28 open chords (the eight basic open chords E, Em, A, Am, D, Dm, G, C plus common extras F, Bm, E7, A7, D7, G7, C7, B7, Em7, Am7, Dm7, Cmaj7, Fmaj7, Asus2, Asus4, Dsus4, Cadd9, B, C#m, Bb), FULL the spoken names and FRETS the six frets from low E to high E with -1 meaning not played; chords of exactly the same notes (Asus2/Esus4, Asus4/Dsus2) are deduplicated because sound cannot tell them apart. Proven by ContentTest 374/374 and FingeringTest 479/479 at ee9324c."
+    },
+    {
+      "criterion_id": "AC-2",
+      "outcome": "pass",
+      "evidence": "Picker and navigation implemented in GameView: COLS=3 chordChip (three per row), drawChord scroll bar with the selected chip highlighted and a green dot on chords played correctly, touch handling where dragging scrolls without selecting and tapping selects, Previous/Next buttons wrapping at both ends via (chord±1+NAMES.length)%NAMES.length with ensureVisible scrolling the selection into view, and an Auto-next toggle defaulting to off. Proven by GameViewTest at ee9324c: picked chord, drag scrolls without selecting, last chord reachable by scrolling, next wraps and scrolls back, previous scrolls into view, stays on chord when auto-next is off, auto-next moves on."
+    },
+    {
+      "criterion_id": "AC-3",
+      "outcome": "pass",
+      "evidence": "Diagram and guidance implemented in GameView.drawDiagram (open ring, mute x, fretted dot carrying the finger number 1 index / 2 middle / 3 ring / 4 pinky, one barre bar per multi-string finger, high-neck chords drawn from their lowest fret with real fret labels, per-string skip/open/fret captions) and GameView.panel ('Strum all 6 strings, low E to high E.' / 'Strum N strings: <first> to <last>.', 'Don't play: <skipped>.', open/mute/finger legend, 'Played correctly: N time(s)'). Proven by Render (CHORD path) and the GameViewTest draw path at ee9324c."
+    },
+    {
+      "criterion_id": "AC-4",
+      "outcome": "pass",
+      "evidence": "Physical playability proven by FingeringTest 479/479 at ee9324c over Chords.FINGERS: for every chord a finger is marked exactly on the strings that are fretted, no chord uses more than four fingers, one finger never presses two different frets unless it is a barre, a barre presses every string under it, and fingers run in order up the neck."
+    },
+    {
+      "criterion_id": "AC-5",
+      "outcome": "pass",
+      "evidence": "Listening and confirmation implemented in Chords.match (chroma profile via Dsp.chromaFrom matched against per-chord templates with harmonics; best similarity must reach 0.75 else 'Not clear. Let every string ring and strum again.'; MARGIN 0.12 ranks near-ties and duel settles look-alikes note by note with DECISIVE 0.8) and GameView.chord (correct -> '<chord> - correct!' with chordOK++ and auto-next advance; wrong -> 'That sounded like <heard>. Try <wanted> again.'; 600 ms modeStart grace ignores leftover ringing). Proven by DspTest 394/394 (look-alike families not confused across harsh strums) and GameViewTest (auto-next, 'sounded like' message) at ee9324c."
+    }
+  ],
+  "evidence": [
+    "Commands: cd android && ./build.sh at clean commit ee9324c (exit 0), full desktop suite plus debug APK build.",
+    "Suite at ee9324c: FingeringTest 479/479, DspTest 394/394, GameViewTest 37/37, ContentTest 374/374, PlayTest 36/36 scenarios plus wrong-octave check, PrefsTest 6/6, ProgressionTest 73/73, HostControlsTest 13/13, ManifestTest 8/8, Render 54 PNGs; zero failures.",
+    "No code changes were required: Chords mode is fully implemented on the canonical branch (baseline codified by F-build-hardening); this run published the fully-specified F-chords spec and verified delivery against the existing implementation.",
+    "Verification log: factory run ec381a3f-177b-4724-82d1-757b73a8aa37, checkpoint evidence file verify-build.log."
+  ]
+}
