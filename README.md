@@ -41,7 +41,7 @@ source live in the [android README](android/README.md).
 
 ## Project documentation (factory/)
 
-This project is run by the software factory; its documentation lives under
+This project is run by the [personal-software-factory](https://github.com/cfagiani/personal-software-factory/tree/main); its documentation lives under
 `factory/`:
 
 - [brief.md](factory/brief.md) — goals, users, capabilities, scope, constraints.
