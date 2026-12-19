@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "change_id": "cs-fretcoach-prog-delivery-001",
+  "features": [
+    {
+      "feature_id": "F-progressions",
+      "spec_revision": 1,
+      "implemented_revision": 1
+    }
+  ],
+  "verified_commit": "083b2c8ee00a98c15cd2c772e0b9e5712210ebdc",
+  "criteria": [
+    {
+      "criterion_id": "AC-1",
+      "outcome": "pass",
+      "evidence": "Preset library implemented in Progressions.java: PRESETS holds 11 progressions as {pattern, chords...} across the six Roman-numeral patterns (I-IV-V, I-V-vi-IV, vi-IV-I-V, I-vi-IV-V, I-bVII-IV, i-bVII-bVI-V) with a mood description per pattern (NOTES/describe); GameView starts on preset 0 in Presets mode (custom false) on the first chord of I-IV-V in C (C - F - G), with a Presets / My own switch and the mood line under the diagram. Proven by ProgressionTest 73/73 at 083b2c8: 11 presets, label 'C - F - G', tab present, starts on first chord of first preset, every preset resolves to real chords, picked preset 7."
+    },
+    {
+      "criterion_id": "AC-2",
+      "outcome": "pass",
+      "evidence": "Progression display and navigation implemented in GameView: stepChip strip of the active progression's chords across the top, selectStep (tap a chord jumps to it), stepDone green done dot on chords played correctly, pressProg previous/next wrapping via (step±1+n)%n, syncChord/active, and drawDiagram showing the current chord's diagram and guidance as in the Chords mode. Proven by ProgressionTest at 083b2c8: strip tap jumps to A, next chord button, previous wraps, no-advance-but-marked-done."
+    },
+    {
+      "criterion_id": "AC-3",
+      "outcome": "pass",
+      "evidence": "Listening and progression implemented in GameView.progChord: a correct chord is confirmed '<chord> - correct!', marked done (stepDone), counts toward the streak, and with Auto-next on (default) advances — past the last chord the round wraps with 'Round N complete! Back to <first chord>.'; a wrong chord never advances ('That sounded like <heard>. Try <wanted> again.' or 'Not clear. Let every string ring and strum again.'); 600 ms modeStart grace ignores leftover ringing; pressProg toggles Auto-next. Recognition reuses Chords.match over I-listener-events chord events. Proven by ProgressionTest at 083b2c8 (auto-advance cycles exactly the progression's chords then wraps, wrapped after two laps, wrong chord stays, auto-next toggles off, no advance when off but marked done, custom plays G Em C D with lap counted) and DspTest 394/394."
+    },
+    {
+      "criterion_id": "AC-4",
+      "outcome": "pass",
+      "evidence": "The player's own progression implemented in GameView: mine loaded via Progressions.loadCustom, addToMine appends up to MAX_CUSTOM=8 (beyond: 'A progression can have up to 8 chords. Tap Undo last or Clear.') and shows the chord just added, pressProg Undo last / Clear (both persist), showMine empty-state 'Tap chords on the left to build your own progression.', active() returning the custom chords, and an empty-progression guard; persistence via Progressions.saveCustom/loadCustom (SharedPreferences key 'myprog', comma-separated chord indexes), surviving relaunches. Proven by ProgressionTest 73/73 at 083b2c8: my own starts empty, built 'G - Em - C - D', shows last added, custom progression remembered across relaunch, undo, clear, no crash with an empty progression, max 8."
+    }
+  ],
+  "evidence": [
+    "Commands: cd android && ./build.sh at clean commit 083b2c8 (exit 0), full desktop suite plus debug APK build.",
+    "Suite at 083b2c8: ProgressionTest 73/73, DspTest 394/394, GameViewTest 37/37, PrefsTest 6/6, ContentTest 374/374, FingeringTest 479/479, PlayTest 36/36 scenarios plus wrong-octave check, HostControlsTest 13/13, ManifestTest 8/8, Render 54 PNGs; zero failures.",
+    "No code changes were required: Progressions mode is fully implemented on the canonical branch (baseline codified by F-build-hardening); this run published the fully-specified F-progressions spec and verified delivery against the existing implementation.",
+    "Verification log: factory run 004cf8e3-bf7d-420d-93ee-58e072f4d527, checkpoint evidence file verify-build.log."
+  ]
+}

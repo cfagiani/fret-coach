@@ -2,8 +2,9 @@
 schema_version: 1
 id: F-progressions
 title: Progressions mode
-status: fully-specified
+status: implemented
 spec_revision: 1
+implemented_revision: 1
 components: [C-android-app]
 depends_on: [F-build-hardening]
 ---
