@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "change_id": "cs-fretcoach-learnn-delivery-001",
+  "features": [
+    {
+      "feature_id": "F-learn-notes",
+      "spec_revision": 1,
+      "implemented_revision": 1
+    }
+  ],
+  "verified_commit": "5d25f8da090172cf087adbe6f85d6501f9999361",
+  "criteria": [
+    {
+      "criterion_id": "AC-1",
+      "outcome": "pass",
+      "evidence": "Song and progression implemented in GameView.java: SONG holds the 30-note Ode to Joy (first two phrases, B and high E strings) as {string, fret, beats} triplets; drawHighway renders the tab-style six-lane highway (low E at the bottom) with a strike line; advance() clamps songTime to noteTime(next) in LEARN mode so the clock never runs past the next beat and no note is missed while learning. Proven by ContentTest 374/374 (song data validity), GameViewTest 37/37 and Render at 5d25f8d."
+    },
+    {
+      "criterion_id": "AC-2",
+      "outcome": "pass",
+      "evidence": "Note feedback implemented in GameView.note (LEARN branch): correct when the heard pitch is within 0.45 semitones, answered with a green 'Good' while the hit and streak count and the note advances; the first note is accepted immediately with no count-in. Wrong notes reset the streak and wrongNote() explains in words ('Heard <note>, but you need <note> - <where>', or 'Right note, wrong octave' for whole-octave misses); describe() names the wanted position (string, ordinal, thickest/thinnest hint, open or fret). Proven by GameViewTest at 5d25f8d: 'learn accepts first note: Good', 'learn wrong note', octave and wrong-note message checks."
+    },
+    {
+      "criterion_id": "AC-3",
+      "outcome": "pass",
+      "evidence": "Tempo and restart implemented in GameView: SPEEDS {20,30,40,50,60,80,100} stepped by tempo() clamped at both ends, restarting and announcing 'Tempo: N bpm'; the tempo persists to the 'bpm' pref and reloads on launch (default 60, only accepted on the ladder); restart() clears state, hits, streak and note states. LEARN's third button is Restart and there is no timing-calibration control, so the microphone-latency calibration is untouched. Proven by GameViewTest (tempo ladder, persistence, default) and PrefsTest 6/6 at 5d25f8d."
+    },
+    {
+      "criterion_id": "AC-4",
+      "outcome": "pass",
+      "evidence": "Guidance display implemented in GameView.drawHighway: header 'Play <where>' while a note is pending, 'Done: <hits>/30. Tap Restart to retry.' at the end; footer 'Next note: <name> (open/fret N on the <string> string)' beside 'Tempo <bpm> bpm  streak <streak>'; note circles on their string lane show the fret number, blue while waiting and green once hit. Proven by Render (LEARN screenshot) and the GameViewTest draw path at 5d25f8d."
+    }
+  ],
+  "evidence": [
+    "Commands: cd android && ./build.sh at clean commit 5d25f8d (exit 0), full desktop suite plus debug APK build.",
+    "Suite at 5d25f8d: ContentTest 374/374, DspTest 394/394, FingeringTest 479/479, GameViewTest 37/37, HostControlsTest 13/13, ManifestTest 8/8, PlayTest 36/36 scenarios plus wrong-octave check, PrefsTest 6/6, ProgressionTest 73/73, Render 54 PNGs; zero failures.",
+    "No code changes were required: Learn notes mode is fully implemented on the canonical branch (baseline codified by F-build-hardening); this run published the fully-specified F-learn-notes spec and verified delivery against the existing implementation.",
+    "Verification log: factory run 064a311d-4405-4c28-b942-86b64cc4d3ac, checkpoint evidence file verify-build.log."
+  ]
+}
