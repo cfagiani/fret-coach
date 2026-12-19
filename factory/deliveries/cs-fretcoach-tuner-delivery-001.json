@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "change_id": "cs-fretcoach-tuner-delivery-001",
+  "features": [
+    {
+      "feature_id": "F-tuner",
+      "spec_revision": 1,
+      "implemented_revision": 1
+    }
+  ],
+  "verified_commit": "d3030394d8d03f63cc4ac021723bed5040f34666",
+  "criteria": [
+    {
+      "criterion_id": "AC-1",
+      "outcome": "pass",
+      "evidence": "String selection and instruction implemented in GameView.java TUNER mode (six string chips with outlined selected / green tuned states, Previous string / Next string / Start over, worded string names with ordinal and thickest/thinnest hints, target note and frequency) and announced to the listener via the I-host-controls tuner target; Listener narrows its search to about three semitones around the target and the target clears once all six strings are tuned. Proven by GameViewTest 37/37 at d303039: tuner buttons, chip tap, previous string button, start over, target low E (MIDI 40), target G (MIDI 55), no target outside tuner (-1)."
+    },
+    {
+      "criterion_id": "AC-2",
+      "outcome": "pass",
+      "evidence": "Verdict pipeline implemented in GameView.tuner (first 120 ms after a pluck ignored, median of up to three readings) and GameView.judge (octave folding, IN TUNE within 5 cents with signed cents, FLAT/SHARP with cents and tiered tighten/loosen guidance at 15 and 50 cents, WRONG STRING naming the nearest string or NOT SURE beyond about 3 semitones). Proven by DspTest 394/394 at d303039 (readings within 4 cents on all six strings at -40..+40 cent offsets; realistic E2..A4 tones heard exactly once with the tuner median within 0.15 semitones) and GameViewTest (flat 30 cents below E2 with Tighten guidance, sharp 20 cents above with Loosen, big-sharp guidance, wrong-string naming low E)."
+    },
+    {
+      "criterion_id": "AC-3",
+      "outcome": "pass",
+      "evidence": "Confirmation and recheck implemented in GameView.judge: a string is tuned only after holding within 5 cents for 250 ms, auto-advance to the next untuned string after 1.5 s, an out-of-tune re-hearing clears the tuned mark, and once all six are tuned the mode follows the plucked string (within 1.5 semitones of an open note) and can unmark drift. Proven by GameViewTest 37/37 at d303039: in tune after hold, waits before advancing then advanced to A, octave error folded, all tuned, recheck follows string and unmarks drift."
+    },
+    {
+      "criterion_id": "AC-4",
+      "outcome": "pass",
+      "evidence": "Robust listening implemented in Listener.java (pluck gate on the room-noise floor, max(0.004, min(0.008, noise*3)) with a 1.4x floor ratio, retrigger at most once per sr/5 samples = 200 ms at 44.1 kHz) and GameView (mic level meter -60 to -10 dB, no-clear-pitch hint, readings older than 4 s dimmed, pluck counter). Proven by DspTest 394/394 at d303039 (quiet pluck registers, repeated strikes each count, noise-floor gating, one event per note E2..A4 under weak fundamental and room noise) and GameViewTest (cleared on new pluck, unclear-pitch render path)."
+    }
+  ],
+  "evidence": [
+    "Commands: cd android && ./build.sh at clean commit d303039 (exit 0), full desktop suite plus debug APK build.",
+    "Suite at d303039: DspTest 394/394, GameViewTest 37/37, FingeringTest 479/479, ContentTest 374/374, PlayTest 36/36 scenarios, ProgressionTest 73/73, HostControlsTest 13/13, PrefsTest 6/6, ManifestTest 8/8, Render 54 PNGs; zero failures.",
+    "No code changes were required: the Tuner mode is fully implemented on the canonical branch (baseline codified by F-build-hardening); this run published the fully-specified F-tuner spec and verified delivery against the existing implementation.",
+    "Verification log: factory run de10c5c1-edbf-46de-9dde-9cd937566457, checkpoint evidence file verify-build.log."
+  ]
+}
