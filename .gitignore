@@ -5,3 +5,4 @@ build/
 .gradle
 *.iml
 gradle/gradle-daemon-jvm.properties
+local.properties
