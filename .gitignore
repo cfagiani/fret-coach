@@ -1,0 +1,7 @@
+.DS_Store
+.idea
+*.class
+build/
+.gradle
+*.iml
+gradle/gradle-daemon-jvm.properties
