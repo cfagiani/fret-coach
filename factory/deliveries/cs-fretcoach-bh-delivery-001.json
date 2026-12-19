@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "change_id": "cs-fretcoach-bh-delivery-001",
+  "features": [
+    {
+      "feature_id": "F-build-hardening",
+      "spec_revision": 1,
+      "implemented_revision": 1
+    }
+  ],
+  "verified_commit": "eef842945a065abf76620392b2548ea7eeff25d3",
+  "criteria": [
+    {
+      "criterion_id": "AC-1",
+      "outcome": "pass",
+      "evidence": "Clean clone of eef8429 into a fresh temp directory: android/build.sh run twice, both exit 0; app/build/outputs/apk/debug/app-debug.apk (3,490,858 bytes) produced; apksigner verify shows a valid V2 signature with the Android Debug certificate. The README documents ./build.sh, resolving the stale build.sh reference."
+    },
+    {
+      "criterion_id": "AC-2",
+      "outcome": "pass",
+      "evidence": "git diff --name-status 16af7f2..eef8429: Gradle wrapper 9.4.1, AGP 8.7.3, minSdk 24 / compileSdk 34 / targetSdk 34 and the app module's dependency-free build files are untouched; only .gitignore, android/README.md, the new android/build.sh and four new tests changed. No deviations were needed, so none are recorded."
+    },
+    {
+      "criterion_id": "AC-3",
+      "outcome": "pass",
+      "evidence": "All six retained desktop tests compile and pass via ./build.sh from the clean clone with no phone attached: DspTest 394/394, FingeringTest 479/479, GameViewTest 37/37, PlayTest 36/36 scenarios, ProgressionTest 73/73, Render 54 PNGs."
+    },
+    {
+      "criterion_id": "AC-4",
+      "outcome": "pass",
+      "evidence": "Four new tests close gaps hardening identified, all passing via ./build.sh: HostControlsTest 13/13 (host-control announcements for every mode plus the tuner target hint), PrefsTest 6/6 (persisted microphone-latency calibration across relaunches), ContentTest 374/374 (tuning, chord library, song and tempo data validity), ManifestTest 8/8 (manifest wiring: RECORD_AUDIO, exported launcher, private main activity)."
+    },
+    {
+      "criterion_id": "AC-5",
+      "outcome": "pass",
+      "evidence": "No app source or resource changes: the diff 16af7f2..eef8429 touches only .gitignore, README, build.sh and the four new tests; the pre-existing tests pass unmodified and the delivered APK is built from the same sources as before hardening. No behavior changes were discovered, so nothing was routed to the revision line."
+    }
+  ],
+  "evidence": [
+    "Commands: git clone <repo> <clean tmp dir>; git checkout eef8429; cd android; ./build.sh (run 1 and run 2, both exit 0).",
+    "Tests added: HostControlsTest, PrefsTest, ContentTest, ManifestTest (android/tests/).",
+    "Retained suite via ./build.sh: DspTest, FingeringTest, GameViewTest, PlayTest, ProgressionTest, Render.",
+    "Artifact: android/app/build/outputs/apk/debug/app-debug.apk, V2-signed with the Android Debug certificate (apksigner verify).",
+    "Scope check: git diff --name-status 16af7f2..eef8429 shows no app source, resource or Gradle build-file changes.",
+    "Verification logs: factory run a82cb735-577c-422e-a5a4-654a9716b0a9, checkpoint evidence files VERIFY-F-build-hardening-run1.log and VERIFY-F-build-hardening-run2.log."
+  ]
+}

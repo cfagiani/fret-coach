@@ -2,8 +2,9 @@
 schema_version: 1
 id: F-build-hardening
 title: Reproducible build and codified behavior baseline
-status: fully-specified
+status: implemented
 spec_revision: 1
+implemented_revision: 1
 components: [C-android-app, C-build-packaging]
 decisions: [D-android-java, D-phasing]
 ---
