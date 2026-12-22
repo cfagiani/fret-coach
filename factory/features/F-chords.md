@@ -6,7 +6,8 @@ status: implemented
 spec_revision: 1
 implemented_revision: 1
 components: [C-android-app]
-depends_on: [F-build-hardening]
+change_type: editorial
+change_rationale: F-build-hardening reclassified from product feature to delivered engineering activity (owner decision 2026-12-22); dependency reference removed.
 ---
 
 ## Outcome
@@ -16,7 +17,7 @@ guidance are shown, the app listens for the played chord and confirms it, and
 every fingering in the library is physically playable.
 
 This definition codifies the existing Chords tab behavior; the existing app is
-the source of truth (F-build-hardening). The mode reacts to chord events of
+the source of truth. The mode reacts to chord events of
 the listening pipeline (I-listener-events); the library is bundled with the
 app (D-song-packaging) and its frets follow standard tuning (D-standard-tuning).
 

@@ -6,7 +6,8 @@ status: implemented
 spec_revision: 1
 implemented_revision: 1
 components: [C-android-app]
-depends_on: [F-build-hardening]
+change_type: editorial
+change_rationale: F-build-hardening reclassified from product feature to delivered engineering activity (owner decision 2026-12-22); dependency reference removed.
 ---
 
 ## Outcome
@@ -15,7 +16,7 @@ The owner plays a song note by note without timing pressure: the app waits for
 the correct note before advancing and gives feedback on wrong notes.
 
 This definition codifies the existing Learn notes tab behavior; the existing
-app is the source of truth (F-build-hardening). The mode reacts to note events
+app is the source of truth. The mode reacts to note events
 of the listening pipeline (I-listener-events); the song is bundled with the
 app (D-song-packaging) and its notation follows standard tuning
 (D-standard-tuning).

@@ -6,7 +6,8 @@ status: implemented
 spec_revision: 1
 implemented_revision: 1
 components: [C-android-app]
-depends_on: [F-build-hardening]
+change_type: editorial
+change_rationale: F-build-hardening reclassified from product feature to delivered engineering activity (owner decision 2026-12-22); dependency reference removed.
 ---
 
 ## Outcome
@@ -16,7 +17,7 @@ against the beat timeline with hit/miss feedback and streaks, at an adjustable
 tempo, with microphone-latency calibration.
 
 This definition codifies the existing Play song tab behavior; the existing app
-is the source of truth (F-build-hardening). The mode scores note onsets from
+is the source of truth. The mode scores note onsets from
 the listening pipeline (I-listener-events) against the beat timeline; the song
 is bundled with the app (D-song-packaging) and its notation follows standard
 tuning (D-standard-tuning).

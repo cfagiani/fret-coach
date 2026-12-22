@@ -6,7 +6,8 @@ status: implemented
 spec_revision: 1
 implemented_revision: 1
 components: [C-android-app]
-depends_on: [F-build-hardening]
+change_type: editorial
+change_rationale: F-build-hardening reclassified from product feature to delivered engineering activity (owner decision 2026-12-22); dependency reference removed.
 ---
 
 ## Outcome
@@ -15,7 +16,7 @@ The owner tunes each string of a standard-tuned guitar by playing it: the app
 reports the heard pitch, cents deviation and an in-tune verdict per string.
 
 This definition codifies the existing Tuner tab behavior; the existing app is
-the source of truth (F-build-hardening). Standard tuning only, every string
+the source of truth. Standard tuning only, every string
 tuned open (D-standard-tuning). The mode drives the listening pipeline through
 the tuner target hint of I-host-controls and reacts to I-listener-events.
 

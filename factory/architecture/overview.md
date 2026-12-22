@@ -6,6 +6,8 @@ lifecycle: accepted
 revision: 1
 components: [C-android-app, C-tab-converter, C-build-packaging]
 interfaces: [I-song-format, I-packaged-assets, I-listener-events, I-host-controls]
+change_type: editorial
+change_rationale: F-build-hardening reclassified from product feature to delivered engineering activity (owner decision 2026-12-22); feature reference removed.
 ---
 
 ## System boundary
@@ -55,7 +57,7 @@ everything.
 
 Milestone 1 (exists today, being formalized): the owner opens the app, picks a
 mode, and plays; C-android-app listens through the microphone and gives feedback.
-F-build-hardening makes this baseline reproducible, tested and codified without
+A hardening pass made this baseline reproducible, tested and codified without
 behavior changes.
 
 Planned song loop: the owner converts a song's tab with C-tab-converter; the song

@@ -6,7 +6,8 @@ status: implemented
 spec_revision: 1
 implemented_revision: 1
 components: [C-android-app]
-depends_on: [F-build-hardening]
+change_type: editorial
+change_rationale: F-build-hardening reclassified from product feature to delivered engineering activity (owner decision 2026-12-22); dependency reference removed.
 ---
 
 ## Outcome
@@ -16,7 +17,7 @@ through the progression chord by chord as each is played correctly, with
 auto-advance.
 
 This definition codifies the existing Progressions tab behavior; the existing
-app is the source of truth (F-build-hardening). The mode reacts to chord
+app is the source of truth. The mode reacts to chord
 events of the listening pipeline (I-listener-events) and reuses the chord
 library and matcher of the Chords mode; the presets are bundled with the app
 (D-song-packaging).

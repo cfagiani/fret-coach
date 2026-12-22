@@ -4,7 +4,8 @@ id: D-android-java
 title: Android app stays plain Java with custom Views
 lifecycle: accepted
 revision: 1
-features: [F-build-hardening]
+change_type: editorial
+change_rationale: F-build-hardening reclassified from product feature to delivered engineering activity (owner decision 2026-12-22); feature reference removed.
 ---
 
 The Android app remains plain Java with custom Views; no Kotlin or
